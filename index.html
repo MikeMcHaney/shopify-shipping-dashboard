@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopify Shipping Snapshot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Shopify Shipping Snapshot</h1>
+        <p>Quick view of recent Shopify orders and fulfillment state.</p>
+      </div>
+      <div class="header-controls">
+        <label class="select-group">
+          <span>Show</span>
+          <select id="dateRangeSelect">
+            <option value="3">Last 3 days</option>
+            <option value="7" selected>Last 7 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="all">All orders</option>
+          </select>
+        </label>
+        <label class="select-group">
+          <span>Page size</span>
+          <select id="pageSizeSelect">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="summary" id="summary"></section>
+
+    <main>
+      <div id="ordersContainer" class="orders"></div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+
+    <template id="orderTemplate">
+      <article class="order-card">
+        <header>
+          <div>
+            <h2>Order #<span data-field="name"></span></h2>
+            <p class="order-date" data-field="date"></p>
+          </div>
+          <span class="badge" data-field="fulfillment"></span>
+        </header>
+        <div class="order-details">
+          <div>
+            <h3>Customer</h3>
+            <p data-field="customer"></p>
+          </div>
+          <div>
+            <h3>Shipping</h3>
+            <p data-field="shipping"></p>
+          </div>
+          <div>
+            <h3>Items</h3>
+            <ul data-field="items"></ul>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
